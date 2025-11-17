@@ -1,0 +1,355 @@
+import type { Mission } from "../types"
+
+export const enhancedMissions: Mission[] = [
+  // MATEMÁTICAS - JUEGO DE PLATAFORMAS
+  {
+    id: "math-platform-adventure",
+    title: "Aventura Matemática: Números Pares",
+    description: "¡Ayuda a Mateo a recolectar números pares saltando por las plataformas!",
+    category: "math",
+    subCategory: "arithmetic",
+    difficulty: 2,
+    educationalLevel: "primaria-media",
+    estimatedTime: 15,
+    totalPoints: 120,
+    creatorId: "system",
+    isPublished: true,
+    tags: ["matemáticas", "números pares", "plataformas", "juego"],
+    completionCount: 856,
+    averageRating: 4.9,
+    createdAt: new Date("2024-03-01"),
+    updatedAt: new Date("2024-03-01"),
+    blocks: [
+      {
+        id: "platform-game-1",
+        type: "platform-game",
+        position: { x: 100, y: 100 },
+        isRequired: true,
+        connections: [],
+        config: {
+          title: "Recolecta los Números Pares",
+          description:
+            "Usa las flechas o WASD para moverte y la barra espaciadora para saltar. ¡Recolecta solo los números pares!",
+          points: 120,
+          levels: [
+            {
+              id: "level1",
+              platforms: [
+                { x: 0, y: 350, width: 200, height: 50, type: "normal" },
+                { x: 250, y: 280, width: 100, height: 20, type: "normal" },
+                { x: 400, y: 220, width: 100, height: 20, type: "normal" },
+                { x: 550, y: 160, width: 100, height: 20, type: "normal" },
+                { x: 700, y: 100, width: 100, height: 20, type: "normal" },
+              ],
+              collectibles: [
+                { id: "1", x: 280, y: 250, type: "number", value: "2", collected: false },
+                { id: "2", x: 430, y: 190, type: "number", value: "4", collected: false },
+                { id: "3", x: 580, y: 130, type: "number", value: "6", collected: false },
+                { id: "4", x: 730, y: 70, type: "number", value: "8", collected: false },
+              ],
+              obstacles: [
+                { x: 320, y: 260, type: "spike", damage: 1 },
+                { x: 470, y: 200, type: "spike", damage: 1 },
+              ],
+              goal: { x: 750, y: 70 },
+            },
+          ],
+          character: {
+            name: "Mateo",
+            sprite: "🏃",
+            speed: 5,
+            jumpHeight: 15,
+          },
+          objective: "Recolecta todos los números pares (2, 4, 6, 8) y llega a la meta",
+        },
+      },
+    ],
+  },
+
+  // CIENCIAS - SIMULADOR DE LABORATORIO
+  {
+    id: "science-lab-chemistry",
+    title: "Laboratorio de Química: Mezclas de Colores",
+    description: "Experimenta con reacciones químicas seguras y aprende sobre mezclas y cambios de estado.",
+    category: "science",
+    subCategory: "chemistry",
+    difficulty: 3,
+    educationalLevel: "primaria-superior",
+    estimatedTime: 25,
+    totalPoints: 180,
+    creatorId: "system",
+    isPublished: true,
+    tags: ["química", "laboratorio", "experimentos", "seguridad"],
+    completionCount: 432,
+    averageRating: 4.8,
+    createdAt: new Date("2024-03-05"),
+    updatedAt: new Date("2024-03-05"),
+    blocks: [
+      {
+        id: "lab-simulator-1",
+        type: "lab-simulator",
+        position: { x: 100, y: 100 },
+        isRequired: true,
+        connections: [],
+        config: {
+          title: "Experimento: Mezcla de Colores Químicos",
+          description:
+            "Sigue las instrucciones de seguridad y realiza el experimento paso a paso para observar los cambios químicos.",
+          points: 180,
+          experiments: [
+            {
+              id: "color-mixing",
+              name: "Mezcla de Colores Químicos",
+              steps: [
+                {
+                  id: "step1",
+                  instruction: "Agrega 50ml de solución azul al vaso de precipitados",
+                  action: "mix",
+                  parameters: { chemical: "blue-solution", amount: 50 },
+                },
+                {
+                  id: "step2",
+                  instruction: "Agrega 30ml de solución amarilla",
+                  action: "mix",
+                  parameters: { chemical: "yellow-solution", amount: 30 },
+                },
+                {
+                  id: "step3",
+                  instruction: "Calienta la mezcla a 60°C",
+                  action: "heat",
+                  parameters: { targetTemp: 60 },
+                },
+                {
+                  id: "step4",
+                  instruction: "Observa el cambio de color y registra el resultado",
+                  action: "observe",
+                  parameters: {},
+                },
+              ],
+              expectedResult: "green-solution",
+              safetyNotes: ["Usar gafas de protección", "No exceder 80°C", "Mantener ventilación adecuada"],
+            },
+          ],
+          equipment: [
+            { id: "beaker", name: "Vaso de Precipitados", type: "beaker", capacity: 250 },
+            { id: "burner", name: "Mechero Bunsen", type: "burner", temperature: 20 },
+            { id: "thermometer", name: "Termómetro", type: "thermometer" },
+          ],
+          chemicals: [
+            {
+              id: "blue-solution",
+              name: "Solución Azul",
+              formula: "CuSO₄",
+              color: "#4A90E2",
+              state: "liquid",
+              dangerous: false,
+            },
+            {
+              id: "yellow-solution",
+              name: "Solución Amarilla",
+              formula: "K₂CrO₄",
+              color: "#F5D76E",
+              state: "liquid",
+              dangerous: true,
+            },
+          ],
+        },
+      },
+    ],
+  },
+
+  // MÚSICA - JUEGO DE RITMO
+  {
+    id: "music-rhythm-scales",
+    title: "Ritmo Musical: Escalas y Notas",
+    description: "Aprende las escalas musicales tocando las notas al ritmo correcto en este divertido juego musical.",
+    category: "art",
+    subCategory: "music",
+    difficulty: 2,
+    educationalLevel: "primaria-media",
+    estimatedTime: 20,
+    totalPoints: 150,
+    creatorId: "system",
+    isPublished: true,
+    tags: ["música", "ritmo", "escalas", "notas musicales"],
+    completionCount: 678,
+    averageRating: 4.9,
+    createdAt: new Date("2024-03-10"),
+    updatedAt: new Date("2024-03-10"),
+    blocks: [
+      {
+        id: "rhythm-game-1",
+        type: "rhythm-game",
+        position: { x: 100, y: 100 },
+        isRequired: true,
+        connections: [],
+        config: {
+          title: "Escala Musical: Do Re Mi Fa Sol La Si Do",
+          description:
+            "Toca las teclas D, F, J, K cuando las notas musicales lleguen a la línea. ¡Aprende la escala musical!",
+          points: 150,
+          song: {
+            title: "Escala de Do Mayor",
+            artist: "Tradicional",
+            duration: 8000,
+          },
+          notes: [
+            { time: 1000, lane: 0, type: "normal", value: "Do" },
+            { time: 1500, lane: 1, type: "normal", value: "Re" },
+            { time: 2000, lane: 2, type: "normal", value: "Mi" },
+            { time: 2500, lane: 3, type: "normal", value: "Fa" },
+            { time: 3000, lane: 0, type: "normal", value: "Sol" },
+            { time: 3500, lane: 1, type: "normal", value: "La" },
+            { time: 4000, lane: 2, type: "normal", value: "Si" },
+            { time: 4500, lane: 3, type: "normal", value: "Do" },
+          ],
+          tempo: 120,
+        },
+      },
+    ],
+  },
+
+  // IDIOMAS - CONSTRUCTOR DE PALABRAS
+  {
+    id: "languages-word-builder",
+    title: "Constructor de Palabras: Animales",
+    description: "Forma palabras relacionadas con animales usando las letras disponibles. ¡Mejora tu vocabulario!",
+    category: "languages",
+    subCategory: "spanish",
+    difficulty: 2,
+    educationalLevel: "primaria-media",
+    estimatedTime: 18,
+    totalPoints: 140,
+    creatorId: "system",
+    isPublished: true,
+    tags: ["vocabulario", "animales", "palabras", "español"],
+    completionCount: 923,
+    averageRating: 4.7,
+    createdAt: new Date("2024-03-15"),
+    updatedAt: new Date("2024-03-15"),
+    blocks: [
+      {
+        id: "word-builder-1",
+        type: "word-builder",
+        position: { x: 100, y: 100 },
+        isRequired: true,
+        connections: [],
+        config: {
+          title: "Forma Palabras de Animales",
+          description: "Observa la imagen y definición, luego forma la palabra correcta usando las letras disponibles.",
+          points: 140,
+          targetWords: [
+            { word: "GATO", definition: "Animal doméstico que maúlla", image: "🐱", difficulty: 1 },
+            { word: "PERRO", definition: "Mejor amigo del hombre", image: "🐶", difficulty: 1 },
+            { word: "ELEFANTE", definition: "Animal grande con trompa", image: "🐘", difficulty: 2 },
+            { word: "MARIPOSA", definition: "Insecto con alas coloridas", image: "🦋", difficulty: 2 },
+          ],
+          letterPool: ["A", "E", "I", "O", "U", "R", "S", "T", "N", "L", "P", "M", "F", "G"],
+          theme: "Animales",
+          animated: true,
+        },
+      },
+    ],
+  },
+
+  // CIENCIAS - HISTORIA ANIMADA
+  {
+    id: "science-water-cycle-story",
+    title: "El Viaje de Aqua: Ciclo del Agua",
+    description:
+      "Acompaña a Aqua en su increíble viaje a través del ciclo del agua con esta historia interactiva animada.",
+    category: "science",
+    subCategory: "earth-science",
+    difficulty: 2,
+    educationalLevel: "primaria-media",
+    estimatedTime: 22,
+    totalPoints: 160,
+    creatorId: "system",
+    isPublished: true,
+    tags: ["ciclo del agua", "historia", "animación", "ciencias naturales"],
+    completionCount: 567,
+    averageRating: 4.8,
+    createdAt: new Date("2024-03-20"),
+    updatedAt: new Date("2024-03-20"),
+    blocks: [
+      {
+        id: "animated-story-1",
+        type: "animated-story",
+        position: { x: 100, y: 100 },
+        isRequired: true,
+        connections: [],
+        config: {
+          title: "El Viaje de Aqua: El Ciclo del Agua",
+          description: "Sigue la aventura de Aqua y aprende sobre evaporación, condensación y precipitación.",
+          points: 160,
+          scenes: [
+            {
+              id: "scene1",
+              background: "🌊",
+              text: "Había una vez una pequeña gota de agua llamada Aqua que vivía en el océano...",
+              characters: ["aqua"],
+              animations: [
+                { target: "aqua", type: "fadeIn", duration: 1000, delay: 500 },
+                { target: "aqua", type: "bounce", duration: 2000, delay: 1500 },
+              ],
+              duration: 4000,
+            },
+            {
+              id: "scene2",
+              background: "☀️",
+              text: "Un día, el sol brilló muy fuerte y Aqua comenzó a sentirse más ligera...",
+              characters: ["aqua", "sun"],
+              animations: [
+                { target: "sun", type: "fadeIn", duration: 1000, delay: 0 },
+                { target: "aqua", type: "scale", duration: 2000, delay: 1000 },
+              ],
+              duration: 4000,
+            },
+            {
+              id: "scene3",
+              background: "☁️",
+              text: "¡Aqua se había convertido en vapor y subía hacia las nubes!",
+              characters: ["aqua", "cloud"],
+              animations: [
+                { target: "cloud", type: "slideIn", duration: 1500, delay: 0 },
+                { target: "aqua", type: "fadeIn", duration: 1000, delay: 1500 },
+              ],
+              duration: 4000,
+            },
+            {
+              id: "scene4",
+              background: "🌧️",
+              text: "En las nubes, Aqua se enfrió y se convirtió en una gota de lluvia...",
+              characters: ["aqua", "rain"],
+              animations: [
+                { target: "rain", type: "fadeIn", duration: 1000, delay: 0 },
+                { target: "aqua", type: "slideIn", duration: 2000, delay: 1000 },
+              ],
+              duration: 4000,
+            },
+          ],
+          characters: [
+            { id: "aqua", name: "Aqua", sprite: "💧", emotions: { happy: "💧", excited: "✨" } },
+            { id: "sun", name: "Sol", sprite: "☀️", emotions: { bright: "☀️", hot: "🔥" } },
+            { id: "cloud", name: "Nube", sprite: "☁️", emotions: { fluffy: "☁️", dark: "⛈️" } },
+            { id: "rain", name: "Lluvia", sprite: "🌧️", emotions: { gentle: "🌧️", heavy: "⛈️" } },
+          ],
+          choices: [
+            {
+              id: "choice1",
+              text: "¿Qué proceso convierte el agua en vapor?",
+              consequence: "Correcto! La evaporación es cuando el agua se convierte en vapor por el calor.",
+              nextScene: "scene3",
+            },
+            {
+              id: "choice2",
+              text: "¿Dónde se forman las nubes?",
+              consequence: "¡Exacto! Las nubes se forman en la atmósfera cuando el vapor se condensa.",
+              nextScene: "scene4",
+            },
+          ],
+        },
+      },
+    ],
+  },
+]
